@@ -1,7 +1,9 @@
 const describeRevoked = (v) => {
   if (typeof v !== 'function') return 'object';
   try {
-    new (new Proxy(v, { construct: () => ({}) }))();
+    new(new Proxy(v, {
+      construct: () => ({})
+    }))();
     return 'constructor';
   } catch {
     return 'function';
